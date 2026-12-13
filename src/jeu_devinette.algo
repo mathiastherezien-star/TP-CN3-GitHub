@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description courant="compteur PREND_LA_VALEUR 0" texte="Jeu de devinette - Variables"/>
+    <description courant="FIN_TANT_QUE" texte="Jeu de devinette - Boucle de jeu"/>
     <extension extnom="inactif"/>
     <fonction fctetat="inactif" fctcode=""/>
     <F2 F2defaut="" F2lignes="" F2etat="inactif" F2para=""/>
@@ -16,6 +16,22 @@
         <item code="5#nombre_secret#ALGOBOX_ALEA_ENTIER(1,100)#pasliste" algoitem="nombre_secret PREND_LA_VALEUR ALGOBOX_ALEA_ENTIER(1,100)"/>
         <item code="5#compteur#0#pasliste" algoitem="compteur PREND_LA_VALEUR 0"/>
         <item code="5#tentative#0#pasliste" algoitem="tentative PREND_LA_VALEUR 0"/>
+        <item code="15#tentative != nombre_secret ET compteur &lt; 7" algoitem="TANT_QUE (tentative != nombre_secret ET compteur &lt; 7) FAIRE">
+            <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE"/>
+            <item code="2#tentative#pasliste" algoitem="LIRE tentative"/>
+            <item code="5#compteur#compteur + 1#pasliste" algoitem="compteur PREND_LA_VALEUR compteur + 1"/>
+            <item code="6#tentative &lt; nombre_secret" algoitem="SI (tentative &lt; nombre_secret) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI"/>
+                <item code="4#Trop petit !#1" algoitem="AFFICHER &quot;Trop petit !&quot;"/>
+                <item code="8#finsi" algoitem="FIN_SI"/>
+            </item>
+            <item code="6#tentative > nombre_secret" algoitem="SI (tentative > nombre_secret) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI"/>
+                <item code="4#Trop grand !#1" algoitem="AFFICHER &quot;Trop grand !&quot;"/>
+                <item code="8#finsi" algoitem="FIN_SI"/>
+            </item>
+            <item code="17#fintantque" algoitem="FIN_TANT_QUE"/>
+        </item>
     </item>
     <item code="102#finalgo" algoitem="FIN_ALGORITHME"/>
 </Algo>
