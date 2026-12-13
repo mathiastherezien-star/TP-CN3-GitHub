@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description courant="FIN_TANT_QUE" texte="Jeu de devinette - Boucle de jeu"/>
+    <description courant="FIN_SI" texte="Jeu de devinette - Version finale v1.0"/>
     <extension extnom="inactif"/>
     <fonction fctetat="inactif" fctcode=""/>
     <F2 F2defaut="" F2lignes="" F2etat="inactif" F2para=""/>
@@ -31,6 +31,18 @@
                 <item code="8#finsi" algoitem="FIN_SI"/>
             </item>
             <item code="17#fintantque" algoitem="FIN_TANT_QUE"/>
+        </item>
+        <item code="6#tentative == nombre_secret" algoitem="SI (tentative == nombre_secret) ALORS">
+            <item code="7#debutsi" algoitem="DEBUT_SI"/>
+            <item code="4#Gagne ! Nombre de coups : #0" algoitem="AFFICHER &quot;Gagne ! Nombre de coups : &quot;"/>
+            <item code="3#compteur#1#pasliste" algoitem="AFFICHER compteur"/>
+            <item code="8#finsi" algoitem="FIN_SI"/>
+            <item code="9#sinon" algoitem="SINON">
+                <item code="10#debutsinon" algoitem="DEBUT_SINON"/>
+                <item code="4#Perdu ! Le nombre etait : #0" algoitem="AFFICHER &quot;Perdu ! Le nombre etait : &quot;"/>
+                <item code="3#nombre_secret#1#pasliste" algoitem="AFFICHER nombre_secret"/>
+                <item code="11#finsinon" algoitem="FIN_SINON"/>
+            </item>
         </item>
     </item>
     <item code="102#finalgo" algoitem="FIN_ALGORITHME"/>
